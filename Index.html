@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSyndicate Global | Engineering Intelligent Enterprise Systems</title>
+  <meta name="description" content="SSyndicate Global partners with forward-thinking organizations to architect scalable automation, applied AI, and resilient digital infrastructure." />
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Technical Badges) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#05070B',
+              900: '#0A0F1A',
+              850: '#0D1321',
+              800: '#131C31',
+            },
+            brand: {
+              blue: '#3B82F6',
+              blueLight: '#60A5FA',
+              teal: '#0D9488',
+              emerald: '#10B981',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'spin-slow': 'spin 28s linear infinite',
+            'spin-reverse-slow': 'spin 36s linear infinite reverse',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Aesthetic & Custom Scrollbar */
+    :root {
+      --bg-primary: #05070B;
+      --bg-secondary: #0A0F1A;
+      --glass-bg: rgba(13, 19, 33, 0.72);
+      --glass-border: rgba(59, 130, 246, 0.22);
+      --brand-blue: #3B82F6;
+      --brand-teal: #0D9488;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Futuristic Cyber Grid Overlay */
+    .cyber-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+    }
+
+    /* Elevated Glass Card System */
+    .glass-card {
+      background: rgba(13, 19, 33, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 24px 60px -12px rgba(59, 130, 246, 0.16), 0 0 24px rgba(13, 148, 136, 0.12);
+    }
+
+    /* Sticky Navbar Glass */
+    .glass-nav {
+      background: rgba(5, 7, 11, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.16);
+    }
+
+    /* Brand Gradient Text & Buttons */
+    .text-brand-gradient {
+      background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 45%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-brand-primary {
+      background: linear-gradient(135deg, #3B82F6 0%, #0D9488 100%);
+      box-shadow: 0 8px 25px -6px rgba(59, 130, 246, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .btn-brand-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 12px 32px -4px rgba(13, 148, 136, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue/30 selection:text-white">
+
+  <!-- Hidden Reusable SVG Symbol Definition for Exact SSyndicate Global Interlocking Emblem -->
+  <!-- Recreates the attached logo: Vertical Cobalt Blue S-curve (#3B82F6) & Horizontal Cyber Teal S-curve (#0D9488)
+       with clean dark casing cutouts at weave intersections so Blue passes over Teal at top/bottom,
+       and Teal passes over Blue diagonally through the center. -->
+  <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+    <defs>
+      <symbol id="ssyndicate-logo-mark" viewBox="0 0 200 200">
+        <!-- 1. Base Teal Horizontal S-Curve (Left loop + diagonal bridge + Right loop) -->
+        <!-- Left Circle Arc (Center 58,100, R=38) from top (58,62) counter-clockwise around left to bottom (58,138), then curving up-right to (100,100) -->
+        <path d="M 58 62 A 38 38 0 1 0 58 138 C 79 138, 88 120, 100 100"
+              fill="none" stroke="#0D9488" stroke-width="18" stroke-linecap="butt" />
+        <!-- Right Circle Arc (Center 142,100, R=38) from bottom (142,138) counter-clockwise around right to top (142,62), then curving down-left to (100,100) -->
+        <path d="M 142 138 A 38 38 0 1 0 142 62 C 121 62, 112 80, 100 100"
+              fill="none" stroke="#0D9488" stroke-width="18" stroke-linecap="butt" />
+
+        <!-- 2. Dark Casing Cutouts where Blue passes OVER Teal (Top-Right & Bottom-Left intersections) -->
+        <path d="M 138 58 A 38 38 0 1 0 62 58 C 62 79, 80 88, 100 100"
+              fill="none" stroke="#05070B" stroke-width="26" stroke-linecap="butt" />
+        <path d="M 62 142 A 38 38 0 1 0 138 142 C 138 121, 120 112, 100 100"
+              fill="none" stroke="#05070B" stroke-width="26" stroke-linecap="butt" />
+
+        <!-- 3. Cobalt Blue Vertical S-Curve -->
+        <path d="M 138 58 A 38 38 0 1 0 62 58 C 62 79, 80 88, 100 100"
+              fill="none" stroke="#3B82F6" stroke-width="18" stroke-linecap="butt" />
+        <path d="M 62 142 A 38 38 0 1 0 138 142 C 138 121, 120 112, 100 100"
+              fill="none" stroke="#3B82F6" stroke-width="18" stroke-linecap="butt" />
+
+        <!-- 4. Center Diagonal Bridge: Dark Casing + Teal Curve passing OVER Blue at (100,100) -->
+        <path d="M 76 134 C 88 126, 93 113, 100 100 C 107 87, 112 74, 124 66"
+              fill="none" stroke="#05070B" stroke-width="26" stroke-linecap="butt" />
+        <path d="M 72 135.5 C 86 129, 92 114, 100 100 C 108 86, 114 71, 128 64.5"
+              fill="none" stroke="#0D9488" stroke-width="18" stroke-linecap="butt" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASS NAVIGATION BAR                                        -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-obsidian-900/90 border border-brand-blue/30 shadow-inner group-hover:border-brand-emerald/60 transition-colors">
+            <svg class="w-8 h-8 transition-transform duration-500 group-hover:rotate-12" aria-label="SSyndicate Global Logo">
+              <use href="#ssyndicate-logo-mark"></use>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-white leading-none">
+              SSYNDICATE
+            </span>
+            <span class="font-mono text-[11px] font-semibold tracking-[0.26em] text-brand-emerald uppercase mt-1">
+              GLOBAL
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
+          <a href="#solutions" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Solutions</a>
+          <a href="#architecture" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Architecture</a>
+          <a href="#process" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Process</a>
+          <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+             aria-label="SSyndicate Global on LinkedIn"
+             class="p-2.5 rounded-xl bg-obsidian-850/90 border border-brand-blue/25 text-slate-300 hover:text-white hover:border-brand-blue/60 hover:bg-brand-blue/10 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn-brand-primary px-5 py-2.5 rounded-xl text-sm font-semibold text-white inline-flex items-center gap-2">
+            <span>Start a Project</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer"
+                class="md:hidden p-2.5 rounded-xl bg-obsidian-850 border border-brand-blue/25 text-slate-200 hover:text-white focus:outline-none">
+          <span class="sr-only">Open menu</span>
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-obsidian-950/95 backdrop-blur-xl border-b border-brand-blue/20 px-4 pt-2 pb-6 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-blue/10 hover:text-white">About</a>
+      <a href="#solutions" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-blue/10 hover:text-white">Solutions</a>
+      <a href="#architecture" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-blue/10 hover:text-white">Architecture</a>
+      <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-blue/10 hover:text-white">Process</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-blue/10 hover:text-white">Contact</a>
+      <div class="pt-3 flex flex-col sm:flex-row gap-3 px-2">
+        <a href="#contact" class="mobile-nav-link btn-brand-primary w-full py-3 rounded-xl text-center text-sm font-semibold text-white">
+          Start a Project
+        </a>
+        <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+           class="w-full py-3 rounded-xl text-center text-sm font-medium text-slate-200 bg-obsidian-850 border border-brand-blue/30 hover:border-brand-teal">
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FUTURISTIC HERO SECTION WITH NEURAL PARTICLE CANVAS                -->
+  <!-- ===================================================================== -->
+  <main id="top">
+    <section class="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden cyber-grid">
+      <!-- Interactive Neural Constellation Canvas -->
+      <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+
+      <!-- Ambient Radial Glow Orbs -->
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-blue/20 rounded-full blur-[130px] pointer-events-none"></div>
+      <div class="absolute top-1/3 -right-32 w-96 h-96 bg-brand-teal/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Column: Executive Messaging & CTAs -->
+          <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+            <!-- Status Pill Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-obsidian-850/90 border border-brand-blue/30 shadow-lg">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-emerald opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-emerald"></span>
+              </span>
+              <span class="font-mono text-xs font-medium tracking-widest text-slate-200 uppercase">
+                GLOBAL ENTERPRISE INNOVATION • EST. 2026
+              </span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+              Engineering Intelligent Systems for the <span class="text-brand-gradient">Next-Gen Enterprise.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              SSyndicate Global partners with forward-thinking organizations to architect scalable automation, applied AI, and resilient digital infrastructure.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#solutions" class="btn-brand-primary w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-white inline-flex items-center justify-center gap-2.5">
+                <span>Explore Solutions</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-slate-100 bg-obsidian-850/80 hover:bg-obsidian-800 border border-brand-blue/30 hover:border-brand-emerald/60 backdrop-blur-md transition-all inline-flex items-center justify-center gap-2.5">
+                <svg class="w-5 h-5 text-brand-blue fill-current" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
+
+            <!-- Subtle Trust Strip -->
+            <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
+              <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> SOC2-Ready Architectures
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span> Zero-Downtime Pipelines
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span> Cross-Border Delivery
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Glass Showcase Card with Glowing Emblem -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="hero-emblem-card" class="glass-card relative w-full max-w-md rounded-3xl p-8 sm:p-10 flex flex-col items-center justify-between overflow-hidden group">
+              <!-- Top Telemetry Bar -->
+              <div class="w-full flex items-center justify-between text-xs font-mono text-slate-400 mb-6">
+                <span class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
+                  SYS.CORE // ACTIVE
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-brand-teal/15 text-brand-emerald border border-brand-teal/30">
+                  v2.6.0
+                </span>
+              </div>
+
+              <!-- Central Orbiting Rings + Glowing SSyndicate Emblem -->
+              <div class="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center my-2">
+                <!-- Background Radial Aura -->
+                <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-brand-blue/30 via-brand-teal/25 to-transparent blur-2xl animate-pulse-glow"></div>
+
+                <!-- Outer Dashed Orbit Ring -->
+                <svg class="absolute inset-0 w-full h-full animate-spin-slow text-brand-blue/30" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" />
+                  <circle cx="120" cy="8" r="3.5" fill="#3B82F6" />
+                </svg>
+
+                <!-- Inner Counter-Rotating Ring -->
+                <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] animate-spin-reverse-slow text-brand-teal/40" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="24 12" />
+                  <circle cx="192" cy="100" r="3.5" fill="#10B981" />
+                </svg>
+
+                <!-- Enlarged SSyndicate Global Interlocking Emblem -->
+                <div class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-2xl bg-obsidian-950/95 border border-brand-blue/30 shadow-2xl flex items-center justify-center animate-float group-hover:scale-105 transition-transform duration-500">
+                  <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[0_0_18px_rgba(59,130,246,0.35)]" aria-label="SSyndicate Global Emblem">
+                    <use href="#ssyndicate-logo-mark"></use>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Capability Tags Footer -->
+              <div class="w-full mt-6 pt-5 border-t border-slate-800/80">
+                <p class="text-center font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-3">
+                  Core Intelligence Pillars
+                </p>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-blue/10 text-blue-300 border border-brand-blue/25">
+                    Autonomous Workflows
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-teal/15 text-teal-300 border border-brand-teal/30">
+                    AI Integration
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700">
+                    Cloud-Native Scale
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ABOUT & KEY METRICS STRIP                                          -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative py-20 lg:py-28 bg-obsidian-900/70 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Executive Overview -->
+        <div class="reveal max-w-4xl mx-auto text-center space-y-5 mb-16">
+          <span class="font-mono text-xs font-semibold tracking-[0.25em] text-brand-emerald uppercase">
+            01 // STRATEGIC OVERVIEW
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+            Bridging Strategic Vision with <span class="text-brand-gradient">Precision Execution.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            At <strong class="text-white font-semibold">SSyndicate Global</strong>, we eliminate the gap between high-level digital transformation strategy and production-grade engineering. Like the interlocking geometry of our emblem, we unify intelligent automation, modern cloud infrastructure, and executive advisory into cohesive ecosystems that scale effortlessly across global markets.
+          </p>
+        </div>
+
+        <!-- 4 Animated Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Metric 1 -->
+          <div class="reveal glass-card rounded-2xl p-7 text-center sm:text-left relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-blue mb-4 mx-auto sm:mx-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div class="font-display text-4xl font-bold text-white tracking-tight mb-1">
+              <span class="counter" data-target="99.9" data-decimals="1" data-suffix="%">99.9%</span>
+            </div>
+            <div class="text-sm font-semibold text-brand-blueLight mb-1">System Reliability</div>
+            <p class="text-xs text-slate-400">Fault-tolerant architectures engineered for continuous uptime.</p>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="reveal glass-card rounded-2xl p-7 text-center sm:text-left relative overflow-hidden" style="transition-delay: 80ms;">
+            <div class="w-10 h-10 rounded-xl bg-brand-teal/15 border border-brand-teal/30 flex items-center justify-center text-brand-emerald mb-4 mx-auto sm:mx-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div class="font-display text-4xl font-bold text-white tracking-tight mb-1">
+              <span class="counter" data-target="10" data-decimals="0" data-suffix="x">10x</span>
+            </div>
+            <div class="text-sm font-semibold text-brand-emerald mb-1">Operational Velocity</div>
+            <p class="text-xs text-slate-400">Accelerated cycle times via deterministic & AI automation.</p>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="reveal glass-card rounded-2xl p-7 text-center sm:text-left relative overflow-hidden" style="transition-delay: 160ms;">
+            <div class="w-10 h-10 rounded-xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-blue mb-4 mx-auto sm:mx-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="font-display text-4xl font-bold text-white tracking-tight mb-1">24/7</div>
+            <div class="text-sm font-semibold text-brand-blueLight mb-1">Autonomous Execution</div>
+            <p class="text-xs text-slate-400">Self-monitoring pipelines running across every time zone.</p>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="reveal glass-card rounded-2xl p-7 text-center sm:text-left relative overflow-hidden" style="transition-delay: 240ms;">
+            <div class="w-10 h-10 rounded-xl bg-brand-teal/15 border border-brand-teal/30 flex items-center justify-center text-brand-emerald mb-4 mx-auto sm:mx-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <div class="font-display text-4xl font-bold text-white tracking-tight mb-1">Global</div>
+            <div class="text-sm font-semibold text-brand-emerald mb-1">Delivery Footprint</div>
+            <p class="text-xs text-slate-400">Distributed engineering pods supporting international enterprises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SOLUTIONS / SERVICES SECTION (WITH INTERACTIVE CATEGORY TABS)      -->
+    <!-- ===================================================================== -->
+    <section id="solutions" class="relative py-24 lg:py-32 cyber-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div class="max-w-2xl space-y-4">
+            <span class="font-mono text-xs font-semibold tracking-[0.25em] text-brand-blueLight uppercase">
+              02 // CAPABILITY MATRIX
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+              Enterprise Solutions Engineered for <span class="text-brand-gradient">Scale.</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg">
+              Modular, API-first capabilities tailored to modernize legacy bottlenecks and unlock autonomous enterprise operations.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div role="tablist" aria-label="Filter Solutions" class="flex flex-wrap gap-2 bg-obsidian-900/90 p-1.5 rounded-2xl border border-brand-blue/20 self-start lg:self-end">
+            <button type="button" data-filter="all" class="filter-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-blue to-brand-teal text-white shadow-md">
+              All Solutions
+            </button>
+            <button type="button" data-filter="automation" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
+              Automation &amp; AI
+            </button>
+            <button type="button" data-filter="engineering" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
+              Digital Engineering
+            </button>
+            <button type="button" data-filter="advisory" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
+              Advisory
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Glassmorphic Service Cards Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          
+          <!-- Service 1: Intelligent Process Automation -->
+          <article data-category="automation" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-blue/10 text-blue-300 border border-brand-blue/20">
+                  AUTOMATION
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-blueLight transition-colors">
+                Intelligent Process Automation
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                End-to-end RPA and event-driven workflow orchestration that eliminates repetitive manual operations across finance, HR, and supply chains.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Multi-system RPA &amp; webhook triggers
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Human-in-the-loop exception handling
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Full audit trails &amp; SLA telemetry
+              </li>
+            </ul>
+          </article>
+
+          <!-- Service 2: Applied AI & Document Intelligence -->
+          <article data-category="automation" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-teal/15 border border-brand-teal/30 flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-teal/15 text-teal-300 border border-brand-teal/25">
+                  APPLIED AI
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-emerald transition-colors">
+                Applied AI &amp; Document Intelligence
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Cognitive ingestion pipelines, secure enterprise LLM agents, and intelligent OCR that transform unstructured documents into structured decisions.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                RAG knowledge bases &amp; private LLMs
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Automated contract &amp; invoice parsing
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Enterprise data privacy guardrails
+              </li>
+            </ul>
+          </article>
+
+          <!-- Service 3: Enterprise Cloud & API Systems -->
+          <article data-category="engineering" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-blue/10 text-blue-300 border border-brand-blue/20">
+                  INFRASTRUCTURE
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-blueLight transition-colors">
+                Enterprise Cloud &amp; API Systems
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Resilient microservices, high-throughput REST/GraphQL API gateways, and cloud-native infrastructure built for horizontal global scale.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                ERP, CRM &amp; legacy middleware bridges
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Containerized CI/CD &amp; auto-scaling
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Zero-trust security &amp; OAuth2/JWT
+              </li>
+            </ul>
+          </article>
+
+          <!-- Service 4: Custom Web & Digital Platforms -->
+          <article data-category="engineering" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-teal/15 border border-brand-teal/30 flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-teal/15 text-teal-300 border border-brand-teal/25">
+                  PLATFORMS
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-emerald transition-colors">
+                Custom Web &amp; Digital Platforms
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                High-performance web applications, client portals, and internal command centers engineered with modern frameworks and sub-second responsiveness.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                B2B customer &amp; vendor portals
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Responsive, accessible UI systems
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Edge-cached global performance
+              </li>
+            </ul>
+          </article>
+
+          <!-- Service 5: Data Engineering & Executive Analytics -->
+          <article data-category="engineering" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-blue/10 text-blue-300 border border-brand-blue/20">
+                  INTELLIGENCE
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-blueLight transition-colors">
+                Data Engineering &amp; Executive Analytics
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Unified ETL/ELT data warehouses, real-time operational telemetry, and executive BI dashboards that convert raw signals into boardroom clarity.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Automated SQL &amp; cloud data lakes
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Live KPI &amp; predictive forecasting
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Automated anomaly alerting
+              </li>
+            </ul>
+          </article>
+
+          <!-- Service 6: Global Technology Consulting -->
+          <article data-category="advisory" class="service-card reveal glass-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-brand-teal/15 border border-brand-teal/30 flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-brand-teal/15 text-teal-300 border border-brand-teal/25">
+                  ADVISORY
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-brand-emerald transition-colors">
+                Global Technology Consulting
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Fractional architecture leadership, AI readiness assessments, and dedicated cross-functional engineering pods aligned to measurable ROI.
+              </p>
+            </div>
+            <ul class="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Digital transformation roadmaps
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                Dedicated senior engineering pods
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                Vendor &amp; stack consolidation audits
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ARCHITECTURE HIGHLIGHTS STRIP                                         -->
+    <!-- ===================================================================== -->
+    <section id="architecture" class="py-20 bg-obsidian-900/80 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card rounded-3xl p-8 sm:p-12 border-brand-blue/30 relative overflow-hidden">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-teal/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="font-mono text-xs font-semibold tracking-[0.25em] text-brand-emerald uppercase">
+                03 // INTERLOCKING ARCHITECTURE
+              </span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                Built on Modular, Composable Enterprise Standards
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Every solution engineered by SSyndicate Global adheres to strict architectural principles—ensuring your data stays sovereign, your APIs remain versioned and observable, and your automation scales without technical debt.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
+                <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800">
+                  <div class="font-mono text-xs text-brand-blueLight font-semibold">API-FIRST</div>
+                  <div class="text-xs text-slate-400 mt-1">REST, GraphQL &amp; Webhooks</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800">
+                  <div class="font-mono text-xs text-brand-emerald font-semibold">ZERO-TRUST</div>
+                  <div class="text-xs text-slate-400 mt-1">Encrypted &amp; Role-Scoped</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800 col-span-2 sm:col-span-1">
+                  <div class="font-mono text-xs text-brand-blueLight font-semibold">OBSERVABLE</div>
+                  <div class="text-xs text-slate-400 mt-1">Real-Time Logs &amp; Alerts</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Interlocking Stack Diagram -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-brand-blue/35 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
+                  <span class="text-sm font-semibold text-white">Experience &amp; Executive Layer</span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">Portals / BI</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-brand-teal/40 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-emerald"></span>
+                  <span class="text-sm font-semibold text-white">Cognitive &amp; Automation Engine</span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">AI / RPA / Agents</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-brand-blue/35 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
+                  <span class="text-sm font-semibold text-white">Cloud &amp; Data Mesh Core</span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">SQL / APIs / Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. DELIVERY FRAMEWORK / PROCESS SECTION                               -->
+    <!-- ===================================================================== -->
+    <section id="process" class="relative py-24 lg:py-32 cyber-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="font-mono text-xs font-semibold tracking-[0.25em] text-brand-emerald uppercase">
+            04 // DELIVERY FRAMEWORK
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+            From Blueprint to <span class="text-brand-gradient">Autonomous Production.</span>
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg">
+            A disciplined four-phase methodology designed to de-risk enterprise transformation and accelerate time-to-value.
+          </p>
+        </div>
+
+        <!-- 4-Step Responsive Blueprint -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <!-- Step 01 -->
+          <div class="reveal glass-card rounded-2xl p-7 relative">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-2xl font-bold text-brand-blue">01</span>
+              <span class="h-px flex-1 mx-4 bg-gradient-to-r from-brand-blue/50 to-transparent"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Discover &amp; Audit</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Deep-dive operational diagnostics, workflow bottleneck mapping, and high-ROI automation opportunity scoring.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal glass-card rounded-2xl p-7 relative" style="transition-delay: 80ms;">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-2xl font-bold text-brand-emerald">02</span>
+              <span class="h-px flex-1 mx-4 bg-gradient-to-r from-brand-emerald/50 to-transparent"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Blueprint &amp; Architecture</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              System topology design, data governance modeling, API contracts, and security compliance specifications.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal glass-card rounded-2xl p-7 relative" style="transition-delay: 160ms;">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-2xl font-bold text-brand-blue">03</span>
+              <span class="h-px flex-1 mx-4 bg-gradient-to-r from-brand-blue/50 to-transparent"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Precision Engineering</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Agile sprint execution with automated testing, clean modular codebases, and bi-weekly executive demos.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="reveal glass-card rounded-2xl p-7 relative" style="transition-delay: 240ms;">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-2xl font-bold text-brand-emerald">04</span>
+              <span class="h-px flex-1 mx-4 bg-gradient-to-r from-brand-emerald/50 to-transparent"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Deploy &amp; Scale</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Zero-downtime production rollout, team enablement, telemetry monitoring, and continuous optimization.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE CONTACT & CONSULTATION SECTION                         -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="relative py-24 lg:py-32 bg-obsidian-900/80 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl mb-14 space-y-4">
+          <span class="font-mono text-xs font-semibold tracking-[0.25em] text-brand-blueLight uppercase">
+            05 // INITIATE ENGAGEMENT
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+            Ready to Architect Your <span class="text-brand-gradient">Next Advantage?</span>
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg">
+            Connect directly with our leadership team via LinkedIn or submit a project brief for an executive consultation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Left Column: Direct LinkedIn Card, Availability & Copy Email Utility -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <!-- Availability Badge Card -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brand-teal/15 border border-brand-teal/35">
+                <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                <span class="font-mono text-xs font-medium text-teal-200">
+                  Accepting Q4/Q1 Enterprise Partnerships
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white">Direct Executive Channels</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Whether you are modernizing core workflows, deploying private AI infrastructure, or scaling engineering capacity, our partners respond within one business day.
+              </p>
+
+              <!-- LinkedIn Official Profile Card -->
+              <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+                 class="block p-4 rounded-xl bg-obsidian-950/90 border border-brand-blue/30 hover:border-brand-blue transition-all group">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-brand-blue/15 flex items-center justify-center text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white group-hover:text-brand-blueLight transition-colors">
+                        SSyndicate Global on LinkedIn
+                      </div>
+                      <div class="font-mono text-xs text-slate-400">
+                        linkedin.com/in/ssyndicate-global
+                      </div>
+                    </div>
+                  </div>
+                  <svg class="w-5 h-5 text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+              </a>
+
+              <!-- One-Click Copy Business Inquiry Email Utility -->
+              <div class="pt-2">
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+                  Direct Business Inquiry Desk
+                </label>
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-obsidian-950/90 border border-slate-800">
+                  <span id="business-email-text" class="font-mono text-xs sm:text-sm text-slate-200 truncate pl-1">
+                    contact@ssyndicateglobal.com
+                  </span>
+                  <button id="copy-email-btn" type="button"
+                          class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-teal/20 hover:bg-brand-teal/35 text-teal-200 border border-brand-teal/40 transition-all inline-flex items-center gap-1.5">
+                    <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="copy-btn-label">Copy Business Inquiry Email</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Static Consultation Form with Client-Side Validation & Confirmation State -->
+          <div class="lg:col-span-7 reveal">
+            <div class="glass-card rounded-2xl p-6 sm:p-9">
+              <!-- Consultation Form -->
+              <form id="consultation-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                      Full Name <span class="text-brand-emerald">*</span>
+                    </label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Alex Rivera"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors" />
+                    <p class="error-msg hidden text-xs text-rose-400 mt-1.5">Please enter your full name.</p>
+                  </div>
+
+                  <div>
+                    <label for="workEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                      Work Email <span class="text-brand-emerald">*</span>
+                    </label>
+                    <input type="email" id="workEmail" name="workEmail" required placeholder="alex@enterprise.com"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors" />
+                    <p class="error-msg hidden text-xs text-rose-400 mt-1.5">Please enter a valid work email address.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="organization" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                      Organization <span class="text-brand-emerald">*</span>
+                    </label>
+                    <input type="text" id="organization" name="organization" required placeholder="Acme Global Corp"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors" />
+                    <p class="error-msg hidden text-xs text-rose-400 mt-1.5">Please enter your organization name.</p>
+                  </div>
+
+                  <div>
+                    <label for="solutionArea" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                      Solution Area <span class="text-brand-emerald">*</span>
+                    </label>
+                    <select id="solutionArea" name="solutionArea" required
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors">
+                      <option value="Intelligent Process Automation">Intelligent Process Automation</option>
+                      <option value="Applied AI & Document Intelligence">Applied AI &amp; Document Intelligence</option>
+                      <option value="Enterprise Cloud & API Systems">Enterprise Cloud &amp; API Systems</option>
+                      <option value="Custom Web & Digital Platforms">Custom Web &amp; Digital Platforms</option>
+                      <option value="Data Engineering & Executive Analytics">Data Engineering &amp; Executive Analytics</option>
+                      <option value="Global Technology Consulting">Global Technology Consulting</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="projectBrief" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                    Project Brief &amp; Objectives <span class="text-brand-emerald">*</span>
+                  </label>
+                  <textarea id="projectBrief" name="projectBrief" rows="4" required
+                            placeholder="Describe your current operational goals, target timeline, or technical architecture needs..."
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors resize-none"></textarea>
+                  <p class="error-msg hidden text-xs text-rose-400 mt-1.5">Please provide a brief overview of your project (min. 10 characters).</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <span class="text-xs text-slate-400">
+                    Protected under strict mutual NDA standards.
+                  </span>
+                  <button type="submit" class="btn-brand-primary px-7 py-3.5 rounded-xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                    <span>Submit Project Brief</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Interactive Confirmation Card (Shown on Valid Form Submit) -->
+              <div id="form-confirmation" class="hidden py-6 text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-brand-teal/20 border border-brand-emerald/40 flex items-center justify-center text-brand-emerald mx-auto">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="space-y-2">
+                  <span class="font-mono text-xs uppercase tracking-widest text-brand-emerald">
+                    BRIEF REGISTERED // REF #<span id="brief-ref-id">SSG-2026</span>
+                  </span>
+                  <h3 class="text-2xl font-bold text-white">Consultation Request Prepared</h3>
+                  <p id="confirmation-summary" class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                    Thank you. Your inquiry has been formatted for our solutions architecture team.
+                  </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <a id="mailto-launch-btn" href="#"
+                     class="btn-brand-primary w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span>Open Pre-Filled Email Client</span>
+                  </a>
+                  <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+                     class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-obsidian-950 border border-brand-blue/30 hover:border-brand-blue transition-colors">
+                    Message on LinkedIn
+                  </a>
+                </div>
+
+                <div class="pt-2">
+                  <button id="reset-form-btn" type="button" class="text-xs font-mono text-slate-400 hover:text-white underline underline-offset-4">
+                    Submit another inquiry
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. PROFESSIONAL FOOTER                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian-950 border-t border-slate-800/80 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-800/70">
+        <!-- Brand Logo & Wordmark -->
+        <a href="#top" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-obsidian-900 border border-brand-blue/30 flex items-center justify-center">
+            <svg class="w-7 h-7" aria-label="SSyndicate Global Footer Logo">
+              <use href="#ssyndicate-logo-mark"></use>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg tracking-wider text-white leading-none">SSYNDICATE</span>
+            <span class="font-mono text-[10px] font-semibold tracking-[0.26em] text-brand-emerald uppercase mt-1">GLOBAL</span>
+          </div>
+        </a>
+
+        <!-- Footer Navigation Links -->
+        <nav class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-sm text-slate-400" aria-label="Footer Navigation">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#solutions" class="hover:text-white transition-colors">Solutions</a>
+          <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+          <a href="#process" class="hover:text-white transition-colors">Process</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+          <a href="https://www.linkedin.com/in/ssyndicate-global/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-brand-blueLight hover:text-white transition-colors">
+            <span>LinkedIn</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Back to Top Button -->
+        <button id="back-to-top" type="button"
+                class="px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-brand-blue/25 text-xs font-mono text-slate-300 hover:text-white transition-all inline-flex items-center gap-2">
+          <span>Back to Top</span>
+          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Copyright & Tagline -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 SSyndicate Global. All rights reserved.</p>
+        <p class="font-mono text-slate-500">Intelligent Automation • Applied AI • Enterprise Infrastructure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT INTERACTIVITY                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------------
+      // 1. Mobile Responsive Drawer Toggle
+      // -------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileDrawer(forceClose = false) {
+        const isCurrentlyOpen = !mobileDrawer.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : !isCurrentlyOpen;
+
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileDrawer());
+      }
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => toggleMobileDrawer(true));
+      });
+
+      // -------------------------------------------------------------------
+      // 2. Interactive Services Category Filter Tabs
+      // -------------------------------------------------------------------
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const selectedCategory = tab.getAttribute('data-filter');
+
+          // Update active tab styling
+          filterTabs.forEach(btn => {
+            btn.classList.remove('active', 'bg-gradient-to-r', 'from-brand-blue', 'to-brand-teal', 'text-white', 'shadow-md');
+            btn.classList.add('text-slate-300');
+          });
+          tab.classList.add('active', 'bg-gradient-to-r', 'from-brand-blue', 'to-brand-teal', 'text-white', 'shadow-md');
+          tab.classList.remove('text-slate-300');
+
+          // Filter cards smoothly
+          serviceCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+              card.classList.remove('hidden');
+              requestAnimationFrame(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              });
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 3. Scroll-Reveal & Animated Metrics via IntersectionObserver
+      // -------------------------------------------------------------------
+      const revealElements = document.querySelectorAll('.reveal');
+      const counters = document.querySelectorAll('.counter');
+      let countersAnimated = false;
+
+      function animateCounters() {
+        if (countersAnimated) return;
+        countersAnimated = true;
+
+        counters.forEach(counter => {
+          const target = parseFloat(counter.getAttribute('data-target'));
+          const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+          const suffix = counter.getAttribute('data-suffix') || '';
+          const duration = 1400;
+          const startTime = performance.now();
+
+          function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = (target * eased).toFixed(decimals);
+            counter.textContent = `${current}${suffix}`;
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              counter.textContent = `${target.toFixed(decimals)}${suffix}`;
+            }
+          }
+          requestAnimationFrame(update);
+        });
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.querySelector('.counter')) {
+              animateCounters();
+            }
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealElements.forEach(el => observer.observe(el));
+
+      // -------------------------------------------------------------------
+      // 4. One-Click Copy Business Inquiry Email (iFrame-safe fallback)
+      // -------------------------------------------------------------------
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const emailTextEl = document.getElementById('business-email-text');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+
+      if (copyEmailBtn && emailTextEl) {
+        copyEmailBtn.addEventListener('click', () => {
+          const emailStr = emailTextEl.textContent.trim();
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailStr;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+
+          try {
+            document.execCommand('copy');
+            copyBtnLabel.textContent = 'Copied to Clipboard!';
+            copyEmailBtn.classList.add('bg-brand-emerald/30', 'border-brand-emerald', 'text-white');
+            setTimeout(() => {
+              copyBtnLabel.textContent = 'Copy Business Inquiry Email';
+              copyEmailBtn.classList.remove('bg-brand-emerald/30', 'border-brand-emerald', 'text-white');
+            }, 2500);
+          } catch (err) {
+            copyBtnLabel.textContent = emailStr;
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 5. Static Contact Form Validation & Interactive Confirmation Card
+      // -------------------------------------------------------------------
+      const consultationForm = document.getElementById('consultation-form');
+      const formConfirmation = document.getElementById('form-confirmation');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const mailtoLaunchBtn = document.getElementById('mailto-launch-btn');
+      const briefRefId = document.getElementById('brief-ref-id');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+
+      if (consultationForm) {
+        consultationForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const fullName = document.getElementById('fullName');
+          const workEmail = document.getElementById('workEmail');
+          const organization = document.getElementById('organization');
+          const solutionArea = document.getElementById('solutionArea');
+          const projectBrief = document.getElementById('projectBrief');
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          const validations = [
+            { field: fullName, valid: fullName.value.trim().length >= 2 },
+            { field: workEmail, valid: emailRegex.test(workEmail.value.trim()) },
+            { field: organization, valid: organization.value.trim().length >= 2 },
+            { field: projectBrief, valid: projectBrief.value.trim().length >= 10 }
+          ];
+
+          validations.forEach(({ field, valid }) => {
+            const errorEl = field.parentElement.querySelector('.error-msg');
+            if (!valid) {
+              isValid = false;
+              field.classList.add('border-rose-500');
+              if (errorEl) errorEl.classList.remove('hidden');
+            } else {
+              field.classList.remove('border-rose-500');
+              if (errorEl) errorEl.classList.add('hidden');
+            }
+          });
+
+          if (!isValid) return;
+
+          // Generate Reference ID & Pre-filled Mailto Link
+          const randomCode = Math.floor(1000 + Math.random() * 9000);
+          briefRefId.textContent = `SSG-${randomCode}`;
+
+          const subject = encodeURIComponent(`[SSyndicate Global Inquiry #${randomCode}] ${solutionArea.value} - ${organization.value.trim()}`);
+          const body = encodeURIComponent(
+            `Name: ${fullName.value.trim()}\n` +
+            `Work Email: ${workEmail.value.trim()}\n` +
+            `Organization: ${organization.value.trim()}\n` +
+            `Solution Area: ${solutionArea.value}\n\n` +
+            `Project Brief:\n${projectBrief.value.trim()}`
+          );
+
+          mailtoLaunchBtn.href = `mailto:contact@ssyndicateglobal.com?subject=${subject}&body=${body}`;
+          confirmationSummary.innerHTML = `Thank you, <strong class="text-white">${fullName.value.trim()}</strong>. Your brief for <strong class="text-brand-blueLight">${solutionArea.value}</strong> on behalf of <strong class="text-white">${organization.value.trim()}</strong> is ready to dispatch.`;
+
+          consultationForm.classList.add('hidden');
+          formConfirmation.classList.remove('hidden');
+        });
+
+        if (resetFormBtn) {
+          resetFormBtn.addEventListener('click', () => {
+            consultationForm.reset();
+            formConfirmation.classList.add('hidden');
+            consultationForm.classList.remove('hidden');
+          });
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 6. Smooth Back-to-Top Button
+      // -------------------------------------------------------------------
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 7. Hero Neural Network / Constellation Canvas (Reduced-Motion Safe)
+      // -------------------------------------------------------------------
+      const canvas = document.getElementById('neural-canvas');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId;
+
+        function resizeCanvas() {
+          const parent = canvas.parentElement;
+          canvas.width = parent.clientWidth;
+          canvas.height = parent.clientHeight;
+          initParticles();
+        }
+
+        function initParticles() {
+          const area = canvas.width * canvas.height;
+          const count = Math.min(Math.floor(area / 18000), 65);
+          particles = [];
+
+          for (let i = 0; i < count; i++) {
+            const isBlue = i % 2 === 0;
+            particles.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              radius: Math.random() * 1.8 + 1.2,
+              color: isBlue ? 'rgba(59, 130, 246, 0.65)' : 'rgba(13, 148, 136, 0.65)'
+            });
+          }
+        }
+
+        function drawConstellation() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p1 = particles[i];
+            p1.x += p1.vx;
+            p1.y += p1.vy;
+
+            if (p1.x < 0 || p1.x > canvas.width) p1.vx *= -1;
+            if (p1.y < 0 || p1.y > canvas.height) p1.vy *= -1;
+
+            // Draw Node
+            ctx.beginPath();
+            ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p1.color;
+            ctx.fill();
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p1.x - p2.x;
+              const dy = p1.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < 145) {
+                const alpha = (1 - dist / 145) * 0.22;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+
+          animationFrameId = requestAnimationFrame(drawConstellation);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawConstellation();
+      }
+    });
+  </script>
+</body>
+</html>
